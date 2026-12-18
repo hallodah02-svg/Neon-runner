@@ -310,6 +310,7 @@
         // ============================================
         
         function handleTouchStart(e) {
+            if (gameState !== 'playing') return;
             e.preventDefault();
             const touch = e.touches[0];
             touchStartX = touch.clientX;
@@ -318,8 +319,8 @@
         }
         
         function handleTouchEnd(e) {
-            e.preventDefault();
             if (gameState !== 'playing') return;
+            e.preventDefault();
             
             const touch = e.changedTouches[0];
             const deltaX = touch.clientX - touchStartX;
@@ -767,7 +768,9 @@
         // ============================================
         
         document.getElementById('start-btn').addEventListener('click', startGame);
+        document.getElementById('start-btn').addEventListener('touchstart', (e) => { e.preventDefault(); startGame(); });
         document.getElementById('restart-btn').addEventListener('click', startGame);
+        document.getElementById('restart-btn').addEventListener('touchstart', (e) => { e.preventDefault(); startGame(); });
         
         canvas.addEventListener('touchstart', handleTouchStart, { passive: false });
         canvas.addEventListener('touchend', handleTouchEnd, { passive: false });
