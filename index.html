@@ -722,7 +722,7 @@
         // Game Loop
         // ============================================
         
-        function gameLoop(timestamp) {
+        function runGameLoop(timestamp) {
             if (!lastTime) lastTime = timestamp;
             const deltaTime = Math.min((timestamp - lastTime) / 16.67, 3); // Normalize to 60fps
             lastTime = timestamp;
@@ -731,7 +731,7 @@
             render();
             
             if (gameState === 'playing') {
-                gameLoop = requestAnimationFrame(gameLoop);
+                gameLoop = requestAnimationFrame(runGameLoop);
             }
         }
         
@@ -745,7 +745,7 @@
             document.getElementById('start-screen').classList.add('hidden');
             document.getElementById('game-over-screen').classList.add('hidden');
             lastTime = 0;
-            gameLoop = requestAnimationFrame(gameLoop);
+            gameLoop = requestAnimationFrame(runGameLoop);
         }
         
         function gameOver() {
